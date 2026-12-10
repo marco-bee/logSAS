@@ -21,7 +21,7 @@ qLOGSHASHo2(
 
 \item{nu}{real: skewness parameter.}
 
-\item{tau}{POSITIVE real: tail-heaviness parameter.}
+\item{tau}{positive real: tail-heaviness parameter.}
 
 \item{q}{0<q<1: probability level.}
 }

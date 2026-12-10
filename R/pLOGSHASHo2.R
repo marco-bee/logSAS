@@ -7,7 +7,7 @@
 #' @param mu real: location parameter.
 #' @param sigma positive real: scale parameter.
 #' @param nu real: skewness parameter.
-#' @param tau POSITIVE real: tail-heaviness parameter.
+#' @param tau positive real: tail-heaviness parameter.
 #' @return A vector with the values of the cdf.
 #' @export
 #' @examples

@@ -15,7 +15,7 @@ pLOGSHASHo2(x, mu = 0, sigma = 1, nu = 0.5, tau = 0.5)
 
 \item{nu}{real: skewness parameter.}
 
-\item{tau}{POSITIVE real: tail-heaviness parameter.}
+\item{tau}{positive real: tail-heaviness parameter.}
 }
 \value{
 A vector with the values of the cdf.

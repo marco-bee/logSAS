@@ -7,7 +7,7 @@
 #' @param mu real: location parameter.
 #' @param sigma positive real: scale parameter.
 #' @param nu real: skewness parameter.
-#' @param tau POSITIVE real: tail-heaviness parameter.
+#' @param tau positive real: tail-heaviness parameter.
 #' @return A vector with the values of the quantile function.
 #' @export
 #' @examples
@@ -30,7 +30,7 @@ qLOGSHASHo2 <- function (p, mu = 0, sigma = 1, nu = 0.5, tau = 0.5, lower.tail =
   sigma <- rep_len(sigma, n)
   nu <- rep_len(nu, n)
   tau <- rep_len(tau, n)
-  q <- exp(qSHASHo2(p, mu = mu, sigma = sigma, nu = nu, tau = tau))
+  q <- exp(gamlss.dist::qSHASHo2(p, mu = mu, sigma = sigma, nu = nu, tau = tau))
   q[p == 0] <- 0
   q[p == 1] <- Inf
   q[p < 0] <- NaN
