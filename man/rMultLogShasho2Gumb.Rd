@@ -28,5 +28,5 @@ parametrization of Sect. 4.3 of Jones and Pewsey
 \examples{
 gammap <- 1.5
 parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2)) # ,c(0,1,1.3,.8))
-YSim <- rMultLogSHASHo2Gumb(100,gammap,parsMat)
+YSim <- rMultLogShasho2Gumb(100,gammap,parsMat)
 }

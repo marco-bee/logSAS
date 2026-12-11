@@ -14,7 +14,7 @@
 #' gammap <- 1.5
 #' parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2)) # ,c(0,1,1.3,.8))
 #' YSim <- rMultLogShasho2Gumb(100,gammap,parsMat)
-MGPD_sim <- function(U,alphaU)
+MGPD_sim <- function(U,alphaU,M)
 {
   n <- nrow(U)
   K <- ncol(U)
@@ -22,29 +22,28 @@ MGPD_sim <- function(U,alphaU)
 
   # Step 1, p. 10
 
-  E <- -log(1-U)
-  # XStand <- as.data.frame(cbind(eX,eY,eZ))
+  Estand <- -log(1-U)
 
   for (j in 1:K)
   {
-    q[j] <- quantile(E, probs = alphaU)
+    q[j] <- quantile(Estand, probs = alphaU)
     var_name <- paste0("Texc_", j)
-    assign(var_name, which(E[,j] > q[j]))
+    assign(var_name, which(Estand[,j] > q[j]))
   }
   Texc_names <- paste0("Texc_", 1:K)
   Texc_vec <- unlist(mget(Texc_names), use.names = FALSE)
   Tall <- unique(Texc_vec)
-  ExcessStand <- XStand[T, ]
+  Estandall <- Estand[Tall,]
 
   # Compute standardized excesses
   # Step 2., p. 10
 
-  ExcessStand[, 1] <- ExcessStand[, 1] - ueX
-  ExcessStand[, 2] <- ExcessStand[, 2] - ueY
-  ExcessStand[, 3] <- ExcessStand[, 3] - ueZ
+  ExcessStand <- sweep(Estandall, 2, q, "-")
 
   # Simulate standard MGPD
   # Run Algo 1, p. 12
 
   SimStd <- MGPDsim(ExcessStand,M,replacing=TRUE)
+  res <- list(SimStd=SimStd,q=q,Tall=Tall)
+  res
 }
