@@ -19,10 +19,8 @@ MGPDsim <- function(sample, M, replacing = FALSE) {
   for (k in seq_len(K - 1)) {
     DELTA[[k]] <- sample[[1]] - sample[[k + 1]]
   }
-  set.seed(1)
   idx <- sample(seq_len(N), M, replace = replacing)
   Msample <- DELTA[idx, , drop = FALSE]
-  set.seed(1)
   E <- rexp(M)
   newSample <- as.data.frame(matrix(NA_real_, nrow = M, ncol = K))
   for (m in seq_len(M)) {
