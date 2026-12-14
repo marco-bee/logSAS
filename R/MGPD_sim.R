@@ -23,26 +23,19 @@ MGPD_sim <- function(U,alphaU,M)
   # Step 1, p. 10
 
   Estand <- -log(1-U)
-
-  for (j in 1:K)
-  {
-    q[j] <- quantile(Estand, probs = alphaU)
-    var_name <- paste0("Texc_", j)
-    assign(var_name, which(Estand[,j] > q[j]))
-  }
-  Texc_names <- paste0("Texc_", 1:K)
-  Texc_vec <- unlist(mget(Texc_names), use.names = FALSE)
-  Tall <- unique(Texc_vec)
-  Estandall <- Estand[Tall,]
+  q <- apply(Estand, 2, quantile, probs = alphaU)
+  Tall <- unique(unlist(lapply(1:K, function(j) which(Estand[, j] > q[j])), use.names = FALSE))
+  Estandexc <- Estand[Tall, , drop = FALSE]
 
   # Compute standardized excesses
   # Step 2., p. 10
 
-  ExcessStand <- sweep(Estandall, 2, q, "-")
+  ExcessStand <- as.data.frame(sweep(Estandexc, 2, q, "-"))
 
   # Simulate standard MGPD
   # Run Algo 1, p. 12
 
+  # print(c("M = ",M))
   SimStd <- MGPDsim(ExcessStand,M,replacing=TRUE)
   res <- list(SimStd=SimStd,q=q,Tall=Tall)
   res
