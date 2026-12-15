@@ -2,29 +2,28 @@
 % Please edit documentation in R/MGPDsim.R
 \name{MGPDsim}
 \alias{MGPDsim}
-\title{Cumulativ distribution function of the log-SAS distribution}
+\title{Preprocessing and simulating the MGPD}
 \usage{
-MGPDsim(sample, M, replacing = FALSE)
+MGPDsim(U, alphaU, M)
 }
 \arguments{
-\item{x}{positive real: values where the cdf is evaluated.}
+\item{M}{positive integer: number of simulated random vectors.}
 
-\item{mu}{real: location parameter.}
+\item{nxd}{matrix with elements in (0,1): pseudo-observations.}
 
-\item{sigma}{positive real: scale parameter.}
-
-\item{nu}{real: skewness parameter.}
-
-\item{tau}{positive real: tail-heaviness parameter.}
+\item{alpha_U}{scalar in (0,1): quantile level.}
 }
 \value{
-A vector with the values of the cdf.
+res: a list containing n iid random vectors from the
+standard MGPD (SimStd), the d quantiles (q) and the indexes of
+the observations with at least one component larger than the
+threshold.
 }
 \description{
-This function computes the cumulative distribution function of the
-log-SAS distribution in the parametrization of Sect. 4.3 of Jones
-and Pewsey (2009), corresponding to SHASHo2 in the gamlss.dist package
+This function transforms pseudo-observations to standard MGPD
+and simulates random numbers from the MGPD.
 }
 \examples{
-yp <- pLOGSHASHo2(1,1.2,1.3,0.5,.8)
+uC <- rCopula(n,gumbelCopula(1.5, dim = ndim))
+MGPDsim(uC,.9,1000)
 }

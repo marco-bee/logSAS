@@ -1,33 +1,41 @@
-#' Cumulativ distribution function of the log-SAS distribution
+#' Preprocessing and simulating the MGPD
 #'
-#' This function computes the cumulative distribution function of the
-#' log-SAS distribution in the parametrization of Sect. 4.3 of Jones
-#' and Pewsey (2009), corresponding to SHASHo2 in the gamlss.dist package
-#' @param x positive real: values where the cdf is evaluated.
-#' @param mu real: location parameter.
-#' @param sigma positive real: scale parameter.
-#' @param nu real: skewness parameter.
-#' @param tau positive real: tail-heaviness parameter.
-#' @return A vector with the values of the cdf.
+#' This function transforms pseudo-observations to standard MGPD
+#' and simulates random numbers from the MGPD.
+#' @param nxd matrix with elements in (0,1): pseudo-observations.
+#' @param alpha_U scalar in (0,1): quantile level.
+#' @param M positive integer: number of simulated random vectors.
+#' @return res: a list containing n iid random vectors from the
+#' standard MGPD (SimStd), the d quantiles (q) and the indexes of
+#' the observations with at least one component larger than the
+#' threshold.
 #' @export
 #' @examples
-#' yp <- pLOGSHASHo2(1,1.2,1.3,0.5,.8)
-MGPDsim <- function(sample, M, replacing = FALSE) {
-  N <- nrow(sample)
-  K <- ncol(sample)
-  DELTA <- as.data.frame(matrix(NA_real_, nrow = N, ncol = K - 1))
-  for (k in seq_len(K - 1)) {
-    DELTA[[k]] <- sample[[1]] - sample[[k + 1]]
-  }
-  idx <- sample(seq_len(N), M, replace = replacing)
-  Msample <- DELTA[idx, , drop = FALSE]
-  E <- rexp(M)
-  newSample <- as.data.frame(matrix(NA_real_, nrow = M, ncol = K))
-  for (m in seq_len(M)) {
-    deltaMatrix_m <- DeltaMatrix(m, Msample, K)
-    for (k in seq_len(K)) {
-      newSample[m, k] <- E[m] + ComputeWk(k, deltaMatrix_m)
-    }
-  }
-  newSample
+#' uC <- rCopula(n,gumbelCopula(1.5, dim = ndim))
+#' MGPDsim(uC,.9,1000)
+MGPDsim <- function(U,alphaU,M)
+{
+  n <- nrow(U)
+  K <- ncol(U)
+  q <- rep(0,K)
+
+  # Step 1, p. 10
+
+  Estand <- -log(1-U)
+  q <- apply(Estand, 2, quantile, probs = alphaU)
+  Tall <- unique(unlist(lapply(1:K, function(j) which(Estand[, j] > q[j])), use.names = FALSE))
+  Estandexc <- Estand[Tall, , drop = FALSE]
+
+  # Compute standardized excesses
+  # Step 2., p. 10
+
+  ExcessStand <- as.data.frame(sweep(Estandexc, 2, q, "-"))
+
+  # Simulate standard MGPD
+  # Run Algo 1, p. 12
+
+  # print(c("M = ",M))
+  SimStd <- ExtBoot(ExcessStand,M,replacing=TRUE)
+  res <- list(SimStd=SimStd,q=q,Tall=Tall)
+  res
 }

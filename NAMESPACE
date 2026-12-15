@@ -2,7 +2,7 @@
 
 export(ComputeWk)
 export(DeltaMatrix)
-export(MGPD_sim)
+export(ExtBoot)
 export(MGPDsim)
 export(dLOGSHASHo2)
 export(lSASo2)
