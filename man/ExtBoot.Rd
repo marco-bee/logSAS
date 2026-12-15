@@ -27,3 +27,9 @@ bootstrap simulation algorithm.
 \examples{
 yp <- pLOGSHASHo2(1,1.2,1.3,0.5,.8)
 }
+\references{
+Madhar, N., Legrand, J., & Thomas, M. (2026). Nonparametric simulation of
+multivariate extreme events via spectral bootstrap.
+\emph{Scandinavian Journal of Statistics}, 53(1), 482–497.
+\doi{10.1111/sjos.70048}
+}

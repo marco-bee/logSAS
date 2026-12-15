@@ -30,3 +30,7 @@ gammap <- 1.5
 parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2)) # ,c(0,1,1.3,.8))
 YSim <- rMultLogShasho2Gumb(100,gammap,parsMat)
 }
+\references{
+Jones, M. C., & Pewsey, A. (2009). Sinh-arcsinh distributions.
+\emph{Biometrika}, 96(4), 761-780. \doi{10.1093/biometka/asp053}
+}

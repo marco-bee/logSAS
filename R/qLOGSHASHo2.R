@@ -9,6 +9,9 @@
 #' @param nu real: skewness parameter.
 #' @param tau positive real: tail-heaviness parameter.
 #' @return A vector with the values of the quantile function.
+#' @references
+#' Jones, M. C., & Pewsey, A. (2009). Sinh-arcsinh distributions.
+#' \emph{Biometrika}, 96(4), 761-780. \doi{10.1093/biometka/asp053}
 #' @export
 #' @examples
 #' yq <- qLOGSHASHo2(.5,1.2,1.3,0.5,.8)

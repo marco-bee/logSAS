@@ -7,6 +7,9 @@
 #' \eqn{\nu},\eqn{\tau}).
 #' @param y vector: observed sample from the log-SAS distribution.
 #' @return A vector with the values of the log-likelihood function.
+#' @references
+#' Jones, M. C., & Pewsey, A. (2009). Sinh-arcsinh distributions.
+#' \emph{Biometrika}, 96(4), 761-780. \doi{10.1093/biometka/asp053}
 #' @export
 #' @examples
 #' yl <- lSASo2(1,1.2,1.3,0.5,.8)

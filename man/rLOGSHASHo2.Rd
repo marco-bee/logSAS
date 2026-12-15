@@ -28,3 +28,7 @@ to SHASHo2 in the gamlss.dist package
 \examples{
 ySim <- rLOGSHASHo2(100,1.2,1.3,0.5,.8)
 }
+\references{
+Jones, M. C., & Pewsey, A. (2009). Sinh-arcsinh distributions.
+\emph{Biometrika}, 96(4), 761-780. \doi{10.1093/biometka/asp053}
+}

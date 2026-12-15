@@ -11,6 +11,9 @@
 #' each column contains the four parameters of the j-th marginal.
 #' @return A (nxd) matrix containing n iid random vectors from a
 #' d-variate distribution with log-SAS marginals and Gumbel copula.
+#' @references
+#' Jones, M. C., & Pewsey, A. (2009). Sinh-arcsinh distributions.
+#' \emph{Biometrika}, 96(4), 761-780. \doi{10.1093/biometka/asp053}
 #' @export
 #' @examples
 #' gammap <- 1.5
