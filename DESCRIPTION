@@ -1,11 +1,10 @@
 Package: logSAS
-Title: What the Package Does (One Line, Title Case)
+Title: Simulation and estimation of the multivariate log-SAS distribution
 Version: 0.0.0.9000
 Authors@R: 
     person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+Description: Simulation and maximum likelihood estimation of the multivariate log-SAS distribution; tools for the siumulation  of the multivariate GPD are provided as well.
+License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
