@@ -2,6 +2,7 @@
 
 export(ExtBoot)
 export(MGPDsim)
+export(MultLogSASFit)
 export(dLOGSHASHo2)
 export(lSASo2)
 export(pLOGSHASHo2)

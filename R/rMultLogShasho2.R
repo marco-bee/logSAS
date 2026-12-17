@@ -14,8 +14,8 @@
 #' \emph{Biometrika}, 96(4), 761-780. \doi{10.1093/biometka/asp053}
 #' @export
 #' @examples
-#' corcoef <- c(0.6, 0.3, -0.4) # , 0.5, -0.1, 0.5)
-#' parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2)) # ,c(0,1,1.3,.8))
+#' corcoef <- c(0.6, 0.3, -0.4)
+#' parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2))
 #' YSim <- rMultLogSHASHo2(100,corcoef,parsMat)
 rMultLogShasho2 <- function(n,corcoef,parsMat)
 {

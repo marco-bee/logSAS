@@ -24,8 +24,8 @@ distribution in the parametrization of Sect. 4.3 of Jones and Pewsey
 (2009), corresponding to SHASHo2 in the gamlss.dist package
 }
 \examples{
-corcoef <- c(0.6, 0.3, -0.4) # , 0.5, -0.1, 0.5)
-parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2)) # ,c(0,1,1.3,.8))
+corcoef <- c(0.6, 0.3, -0.4)
+parsMat <- cbind(c(0,1,1,1.5),c(0,1,1.3,1.5),c(0,1,.7,1.2))
 YSim <- rMultLogSHASHo2(100,corcoef,parsMat)
 }
 \references{
